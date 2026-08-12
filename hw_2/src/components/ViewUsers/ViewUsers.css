@@ -1,0 +1,122 @@
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+  padding: 40px;
+  background: #0f0f14;
+  min-height: 100vh;
+}
+
+.card {
+  position: relative;
+  background: linear-gradient(145deg, #1a1a22, #16161c);
+  border: 1px solid #2a2a35;
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at top,
+    rgba(255, 80, 80, 0.08),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: #e63946;
+  box-shadow: 0 12px 30px rgba(230, 57, 70, 0.25);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card img {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #2a2a35;
+  margin-bottom: 14px;
+  transition: border-color 0.25s ease;
+}
+
+.card:hover img {
+  border-color: #e63946;
+}
+
+.card h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #f2f2f5;
+}
+
+.card p {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: #8b8b96;
+}
+
+.premium-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  background: linear-gradient(
+    135deg,
+    #3a2e0f,
+    #6b5417 40%,
+    #d4af37 70%,
+    #f4e5a1
+  );
+  color: #1a1400;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  box-shadow:
+    0 2px 8px rgba(212, 175, 55, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.4);
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.3);
+  z-index: 2;
+}
+
+.premium-badge::before {
+  content: "✦";
+  font-size: 9px;
+}
+
+.premium-badge::before {
+  content: "✦";
+  font-size: 11px;
+}
+
+.card:has(.premium-badge) {
+  border-color: rgba(212, 175, 55, 0.4);
+  background: linear-gradient(145deg, #1f1a10, #16161c);
+}
+
+.card:has(.premium-badge):hover {
+  border-color: #d4af37;
+  box-shadow: 0 12px 30px rgba(212, 175, 55, 0.3);
+}
